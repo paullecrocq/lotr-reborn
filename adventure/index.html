@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quests &amp; dungeons · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/" aria-current="page">Quests &amp; dungeons</a><ul><li><a href="#quests">Quests</a></li><li><a href="#dungeon">Dungeons</a></li></ul></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Quests &amp; dungeons</h1>
+    </header>
+
+    <section id="quests">
+      <h2>Quests</h2>
+      <p class="lede">Some NPCs of Middle-earth have stories to tell and tasks to give.</p>
+      <ul>
+        <li>Right-click a quest NPC to talk: one line per click. When they're done talking, your objective appears in chat.</li>
+        <li>Objectives can be to bring items, slay creatures, reach a place, find something hidden… Some quests only open once you've finished another.</li>
+        <li>Finishing a quest pays its reward. <code>/quest</code> shows your quests and current objectives, <code>/quest done</code> the ones you've finished, <code>/quest abandon &lt;quest&gt;</code> gives one up.</li>
+        <li>Some quest characters only appear at the step of the quest where you need them. They are yours alone: other players can't see them or talk to them, and you won't see theirs.</li>
+        <li>Sneak + right-click a quest NPC to trade with it as usual.</li>
+      </ul>
+    </section>
+
+    <section id="dungeon">
+      <h2>Dungeons</h2>
+      <p class="lede">Dangerous places with great rewards. <code>/dungeons</code> (or <code>/resets</code>) shows whether each dungeon has been cleared and how long before it resets.</p>
+      <h3>The halls of Durin</h3>
+      <p>Beyond the Doors of Durin, halls full of orcs, cave trolls, and Durin's Bane waiting at the end. The doors only open for those who know the word.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Enemy</th><th>Reward</th></tr></thead>
+        <tbody>
+          <tr><td>Orcs of the halls</td><td>5 LRX each; coins, gold and silver nuggets, rarely mithril or a scroll</td></tr>
+          <tr><td>Cave trolls</td><td>50 LRX to the killer, 25 to everyone who hit it; silver, 1,000 coins, scrolls, a chance of rings</td></tr>
+          <tr><td>Durin's Bane</td><td>Every player who dealt at least <b>10%</b> of its damage: <span class="coins">3,000 coins</span> in their vault and <b>1,000 LRX</b>. Precious scrolls and a chance of a Flame of Udûn go to the fighters, weighted by damage dealt.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Once Durin's Bane falls, the way through the mountain opens. The halls seal again about an hour later, once nobody is left inside.</p>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../travel/"><small>Previous</small>Travel &amp; survival</a><a class="next" href="../arena/"><small>Next</small>Arena &amp; casino</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

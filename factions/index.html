@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Factions · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/" aria-current="page">Factions</a><ul><li><a href="#factions">Factions</a></li><li><a href="#putsch">Secession &amp; putsch</a></li></ul></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Factions</h1>
+    </header>
+
+    <section id="factions">
+      <h2>Factions</h2>
+      <p class="lede">25 factions, from Gondor and Rohan to Mordor, Angmar and Umbar. Factions pool their LRX and compete every week and every month.</p>
+      <h3>Joining and belonging</h3>
+      <ul>
+        <li><code>/faction list</code>, then <code>/faction join &lt;faction&gt;</code>. You can only be in one faction; <code>/faction leave</code> to leave.</li>
+        <li>Any member can invite a player without a faction with <code>/faction invite &lt;player&gt;</code>; they join with one click.</li>
+        <li><code>/faction info [faction]</code> shows a faction's leader, LRX and members, one per line (hover a name for their join date). <code>/faction member &lt;player&gt;</code> tells you where someone belongs. <code>/faction banlist [faction]</code> shows who is banned.</li>
+        <li><code>/faction home</code> teleports you to your faction's home after 5 seconds; moving cancels it. Your mount comes with you. Your rank needs the <i>home</i> permission (given to every rank by default).</li>
+        <li>No leader? Any member can take the lead with <code>/faction overtake</code>.</li>
+      </ul>
+      <h3>Faction LRX, levy and contests</h3>
+      <ul>
+        <li>The leader (or a rank with the <i>levy</i> permission) sets a <b>levy</b> from 0 to 100% with <code>/faction levy &lt;value&gt;</code>. That share of the LRX each member earns goes to the faction's pool. Members can check the rate with <code>/faction levy</code>.</li>
+        <li>The pool decides two contests: a <b>weekly</b> one ending every <b>Friday at 20:00</b> (server time), and a <b>monthly</b> one following the calendar month. The faction with the most LRX wins; on a tie, the first to reach it.</li>
+        <li>Every faction that collects <b>10,000 LRX</b> in a week receives <span class="coins">5,000 coins</span>, winner or not.</li>
+        <li>The winner collects the prize with <code>/faction claim</code> (or <code>/faction reward</code>): the leader, or a rank with the <i>claim</i> permission. The same command collects your <a href="../war/#war">territories'</a> weekly resources.</li>
+        <li>Standings: <code>/faction top week</code>, <code>/faction top month</code>, <code>/faction top lrx</code> (all-time) and <code>/faction top members</code>.</li>
+        <li>Who gave the most: <code>/faction contrib</code> ranks your faction's members by the LRX they gave to the faction this week, or <code>lastweek</code>, <code>month</code>, <code>lastmonth</code>.</li>
+      </ul>
+      <h3>Faction PvP</h3>
+      <p>Killing players of another faction only takes LRX from their pool when your factions are <a href="../war/#war">at war</a>.</p>
+      <h3>Leaders, ranks and permissions</h3>
+      <p>The leader can do everything. Other ranks get only the permissions the leader gives them:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Permission</th><th>Allows</th></tr></thead>
+        <tbody>
+          <tr><td><code>sethome</code></td><td>Set the faction home (<code>/faction home set</code>)</td></tr>
+          <tr><td><code>home</code></td><td>Use the faction home (every rank has it by default)</td></tr>
+          <tr><td><code>kick</code></td><td>Kick lower-ranked members (<code>/faction kick &lt;player&gt;</code>)</td></tr>
+          <tr><td><code>ban</code></td><td>Ban and unban lower-ranked members (<code>/faction ban</code>, <code>/faction unban</code>)</td></tr>
+          <tr><td><code>levy</code></td><td>Change the levy rate</td></tr>
+          <tr><td><code>claim</code></td><td>Collect contest prizes and territory resources (<code>/faction claim</code>)</td></tr>
+          <tr><td><code>territory</code></td><td>Bid for, keep, cancel a bid on, or abandon territories</td></tr>
+          <tr><td><code>all</code></td><td>Everything above, plus managing ranks below their own</td></tr>
+        </tbody>
+      </table></div>
+      <ul>
+        <li>Ranks: <code>/faction rank add &lt;name&gt;</code>, <code>/faction rank &lt;player&gt; &lt;rank&gt;</code>, reorder with <code>moveup</code>/<code>movedown</code>, rename with <code>rename</code>, set permissions with <code>/faction rank perm &lt;rank&gt; &lt;permission&gt; on|off</code>. Ranks show in front of names in chat.</li>
+        <li>Members can only kick or ban someone ranked below them.</li>
+        <li><code>/faction resign</code> lets the leader step down.</li>
+      </ul>
+    </section>
+
+    <section id="putsch">
+      <h2>Secession &amp; putsch</h2>
+      <p class="lede">Members unhappy with their leader can break away and fight for the faction.</p>
+      <ol class="steps">
+        <li><span><b>Secession.</b> A member of <b>at least 2 weeks</b> pays a fee (shown in game) and starts it with <code>/faction secession</code>. They become the separatist leader. Other members can join it with the same command.</span></li>
+        <li><span><b>Separatists.</b> Players outside any faction can join with <code>/faction join &lt;faction&gt; separatists</code>.</span></li>
+        <li><span><b>Declaring the putsch.</b> After <b>3 days</b>, the separatist leader declares it with <code>/faction putsch</code>, proposing weekend dates.</span></li>
+        <li><span><b>Picking the date.</b> The faction leader has <b>3 days</b> to choose one of the dates; if they don't, the earliest one is used.</span></li>
+        <li><span><b>The fight.</b> Registration opens 15 minutes before, in the event area, for that faction's members and its separatists only. Everyone keeps their inventory and has <b>5 respawns</b>. Logging out eliminates you. The last side standing wins.</span></li>
+        <li><span><b>The outcome.</b> If the separatists win, their leader takes over the faction. If they lose, the secession ends. A faction can't face another secession for <b>14 days</b>.</span></li>
+      </ol>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../crafting/"><small>Previous</small>Crafting &amp; items</a><a class="next" href="../war/"><small>Next</small>Wars &amp; territories</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

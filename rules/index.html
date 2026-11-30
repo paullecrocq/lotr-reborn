@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rules · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/" aria-current="page">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Rules &amp; fair play</h1>
+    </header>
+
+    <section id="rules">
+      <h2>Rules &amp; fair play</h2>
+      <p class="lede">These are the server rules, the same list you get in game with <code>/rules</code>.</p>
+      <h3>General</h3>
+      <ol class="rules" start="1">
+        <li>Obey the admins.</li>
+        <li>Do not grief.</li>
+      </ol>
+      <h3>Chat</h3>
+      <ol class="rules" start="3">
+        <li>No racial slurs.</li>
+        <li>No hate speech: no attacking or demeaning people for their race, ethnicity, nationality, religion, gender or sexuality, including praising genocide or hate groups.</li>
+        <li>No chat spamming.</li>
+        <li>No threats beyond the game. Threatening someone's character, base or faction is part of the game; threatening the real person (real-life harm, doxxing) is not.</li>
+      </ol>
+      <h3>Gameplay</h3>
+      <ol class="rules" start="7">
+        <li>Do not go to the vanilla Overworld, Nether or End: they are closed. Do not build portals to them, and do not bring back, keep or use anything obtained there.</li>
+        <li>No X-ray, ore or cave locators, or minimaps that show players.</li>
+        <li>No autoclickers, macros or AFK farms.</li>
+        <li>No world downloaders, no Schematica printing while AFK, and no copying someone's build without permission.</li>
+        <li>No block glitching, escaping the lobby, glitching through walls by dismounting, or instant armour equipping.</li>
+        <li>Do not break a protected block to see behind it, shoot protected items with ranged weapons, or trample banner-protected crops on purpose.</li>
+      </ol>
+      <h3>What the server checks automatically</h3>
+      <ul>
+        <li><b>Autoclicking:</b> clicking too fast or with machine-like regularity is reported to the staff.</li>
+        <li><b>AFK farming:</b> clicking for several minutes without moving or looking around sends you to the AFK area and alerts the staff.</li>
+        <li><b>X-ray:</b> finding hidden ores far more often than normal mining allows is reported. Ores you find in caves don't count against you.</li>
+        <li><b>Barrow-wight farms:</b> farms are allowed, but the server detects them. Each farm kill earns a warning; after 5, Barrow-wights killed in that farm no longer drop items.</li>
+      </ul>
+      <div class="note">Protect your land with a LOTR banner: place one and set up its protection so other players can't build, break or loot there.</div>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../subscription/"><small>Previous</small>Subscription</a><a class="next" href="../commands/"><small>Next</small>All commands</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

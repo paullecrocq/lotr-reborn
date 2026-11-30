@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arena &amp; casino · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/" aria-current="page">Arena &amp; casino</a><ul><li><a href="#pvp">PvP arena</a></li><li><a href="#casino">Casino</a></li></ul></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Arena &amp; casino</h1>
+    </header>
+
+    <section id="pvp">
+      <h2>PvP arena</h2>
+      <p class="lede">Matches and duels in the arena, with kits handed out for the fight. Your own inventory is kept aside and given back afterwards.</p>
+      <h3>Duels</h3>
+      <p><code>/duel &lt;player&gt;</code> challenges someone; they answer with <code>/duel accept</code> or <code>/duel deny</code>.</p>
+      <h3>Matches</h3>
+      <p><code>/pvp</code> (or a <b>[PvP]</b> sign) opens a menu to start a match: pick the mode, the map and the goal. <code>/pvp status</code> shows the current match, <code>/pvp leave</code> leaves it.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Mode</th><th>How to win</th></tr></thead>
+        <tbody>
+          <tr><td><b>Team deathmatch</b></td><td>The first team to reach the kill goal.</td></tr>
+          <tr><td><b>Free-for-all</b></td><td>Every player for themselves.</td></tr>
+          <tr><td><b>King of the Hill</b></td><td>Hold the hill to score.</td></tr>
+          <tr><td><b>Domination</b></td><td>Two teams fight over one capture point at a time. Standing on it scores points; the point moves after a while, or once a team has taken enough points from it.</td></tr>
+          <tr><td><b>Assault</b></td><td>Attackers capture the points one after another; defenders hold until time runs out. Defenders respawn after a short delay, and an odd player joins the attackers.</td></tr>
+        </tbody>
+      </table></div>
+      <p>In Domination and Assault, a compass and the sidebar show the direction and distance to the active point. Kills and deaths in arena matches don't count in <code>/stats</code>.</p>
+      <p>Matches can pay rewards to the winning team and to every participant. Matches started by players only pay with enough players and a real fight.</p>
+    </section>
+
+    <section id="casino">
+      <h2>Casino</h2>
+      <p class="lede"><code>/casino</code> takes you there. Right-click a table to sit; you play with buttons in the chat.</p>
+      <ul>
+        <li>Bets from <span class="coins">10</span> to <span class="coins">100,000</span> coins, taken from your vault. Set your bet with <code>/bet &lt;amount&gt;</code>.</li>
+        <li><b>Blackjack</b>, up to 5 players against the bank: win pays 1:1, blackjack pays 3:2, a tie returns your bet. The bank draws to 17. Six-deck shoe, no insurance. A pair can be <b>split</b> into two hands with [Split] (same bet again, up to 4 hands), played one after the other.</li>
+        <li><b>Roulette</b>, European (single zero), up to 8 players: red/black, odd/even, 1–18/19–36 pay 1:1; dozens and columns pay 2:1; a single number pays 35:1.</li>
+        <li>Some tables can be watched without playing: <code>/casino watch</code>, sneak + right-click the table, or right-click a full table.</li>
+        <li><code>/casino leave</code> leaves your table (or stops watching), <code>/casino help</code> shows the rules, <code>/topcasinostats</code> shows the biggest win, biggest loss and top gambler.</li>
+        <li><code>/cstats [player]</code> shows a player's casino record; <code>/cstats top loss|win|gamble</code> the top 5.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../adventure/"><small>Previous</small>Quests &amp; dungeons</a><a class="next" href="../community/"><small>Next</small>Chat &amp; community</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

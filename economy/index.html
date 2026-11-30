@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coins &amp; shops · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/" aria-current="page">Coins &amp; shops</a><ul><li><a href="#economy">Coins &amp; shops</a></li><li><a href="#rings">Magic rings</a></li></ul></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Coins &amp; shops</h1>
+    </header>
+
+    <section id="economy">
+      <h2>Coins &amp; shops</h2>
+      <p class="lede">Coins are the server's currency. Your balance lives in a personal vault, safe from death and theft.</p>
+      <h3>The vault</h3>
+      <ul>
+        <li><code>/vault</code> shows your balance.</li>
+        <li><code>/vault deposit</code> turns the coins in your inventory into balance. Coin items are worth <span class="coins">1</span>, <span class="coins">10</span> and <span class="coins">100</span>.</li>
+        <li><code>/vault withdraw &lt;amount&gt;</code> gives you coin items back, for trading with other players.</li>
+        <li><code>/vault top</code> lists the richest players.</li>
+        <li><code>/vault auto on</code> deposits coins automatically as soon as they reach your inventory (picked up, sold, looted), with a chat message each time. Coins you were already carrying, or that you just withdrew, stay with you. <code>/vault auto off</code> stops it.</li>
+      </ul>
+      <p>Level rewards, shop purchases, casino bets and secessions all use your vault balance directly.</p>
+      <h3>Lobby shops</h3>
+      <p>Right-click a shop sign in the lobby to buy; the price is shown on the sign in game and taken from your vault.</p>
+      <ul>
+        <li><b>Magic rings</b>. See <a href="#rings">Magic rings</a>.</li>
+        <li><b>Ability uses</b>. See <a href="../lrx/#abilities">Abilities</a>.</li>
+        <li><b>Faction crafting tables</b>, 27 of them (Gondor, Rohan, Mordor, Dwarven, High Elven, Hobbit, Umbar…).</li>
+        <li><b>Commander and smith spawn eggs</b>: hire a faction commander, or set up your own smith. Bought by mistake? Hold the egg and type <code>/eggreturn</code> within 48 hours to get your coins back (only for eggs you bought yourself).</li>
+      </ul>
+      <h3>The market</h3>
+      <p><code>/market</code> (or <code>/ah</code>, <code>/marketplace</code>), or the market blocks in the lobby, open the market: every player offer, sorted, with a search. The <b>Server shop</b> page (<code>/market shop</code>) sells items from the server with unlimited stock.</p>
+      <ul>
+        <li><b>Sell</b> the stack in your hand: <code>/market sell &lt;price&gt;</code>. Listing costs <b>2%</b> of the price, never refunded; the buyer pays the price and you receive all of it. Unsold items come back after 30 days.</li>
+        <li><b>Auction</b> it: <code>/market auction &lt;starting price&gt; &lt;duration&gt;</code> (10m to 7d). Each bid is taken from the bidder's vault at once and refunded if outbid; the next bid must be at least 5% higher. A bid in the last minute adds a minute. The seller receives the final bid minus <b>5%</b>.</li>
+        <li><code>/market buy &lt;id&gt;</code>, <code>/market bid &lt;id&gt; &lt;amount&gt;</code>, <code>/market cancel &lt;id&gt;</code>, <code>/market mine</code>, <code>/market search &lt;words&gt;</code>.</li>
+        <li>Items and coins are delivered even if you are offline or your inventory is full; you get a summary when you log in.</li>
+      </ul>
+      <h3>Trading with a player</h3>
+      <p><code>/trade &lt;player&gt;</code> opens a trade window for both of you once they accept (<code>/trade accept</code> or the button). Click your items to offer them, add coins with the buttons, then both press <b>Accept</b>. Any change cancels the agreement, and closing the window, logging out or dying gives everyone their items back.</p>
+      <div class="note">Rewards that don't fit in a full inventory are kept for you and delivered as soon as you free a slot. Nothing is dropped on the ground.</div>
+    </section>
+
+    <section id="rings">
+      <h2>Magic rings</h2>
+      <p class="lede">A ring gives you potion effects while you carry it. Only one ring works at a time. Rings are sold in the lobby; prices are shown in game only.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Ring</th><th>Effects</th><th>Must be held?</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dwarven Ring</b></td><td>Haste II, Night Vision, Fire Resistance</td><td>No, hotbar is enough</td></tr>
+          <tr><td><b>Ring of Attack</b></td><td>Speed II, Jump Boost, Strength, Invisibility</td><td>Yes, in hand</td></tr>
+          <tr><td><b>Ring of Defense</b></td><td>Resistance IV, Regeneration, Invisibility</td><td>Yes, in hand</td></tr>
+          <tr><td><b>Elven Ring</b></td><td>Speed</td><td>No, hotbar is enough</td></tr>
+          <tr><td><b>Hobbit Ring</b></td><td>Saturation, Resistance, Weakness</td><td>No, hotbar is enough</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Which ring is active:</b> the ring in your hand always wins. Otherwise it is the first ring in your hotbar, counting from the left, that doesn't need to be held.</p>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../lrx/"><small>Previous</small>LRX &amp; abilities</a><a class="next" href="../crafting/"><small>Next</small>Crafting &amp; items</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

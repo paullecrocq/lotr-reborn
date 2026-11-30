@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wars &amp; territories · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/" aria-current="page">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Wars &amp; territories</h1>
+    </header>
+
+    <section id="war">
+      <h2>Wars &amp; territories</h2>
+      <p class="lede">24 territories, from Erebor and Minas Tirith to Barad Dur and Umbar, can be ruled by factions. Wars decide who keeps them.</p>
+      <div class="note gold"><strong>Live map:</strong> see who rules what, every fee and every territory's resources on the <a href="../conquest/">conquest map</a> (in game: <code>/conquestmap</code>).</div>
+      <h3>Ruling a territory</h3>
+      <ul>
+        <li><code>/territory list</code> (or <code>/t list</code>) shows every territory, its owner and its weekly fee, plus what your faction owes. <code>/t info &lt;territory&gt;</code> gives the details, <code>/t faction [faction]</code> what a faction rules.</li>
+        <li><b>Claim</b> one with <code>/t overtake &lt;territory&gt; &lt;LRX&gt;</code> (or <code>/t bid</code>). Your bid becomes its <b>weekly fee</b>, paid from your faction's LRX pool. A free territory needs at least its base fee (500 LRX) and is yours at once; the first week is paid immediately.</li>
+        <li><b>Taking one from another faction:</b> bid more than its current fee. The owner has <b>24 hours</b> to keep it with <code>/t match &lt;territory&gt;</code>, which raises its fee to your bid +10%. If they don't, it changes hands and you pay your first week. A higher bid from another faction replaces yours. <code>/t cancel &lt;territory&gt;</code> withdraws your bid.</li>
+        <li>A held territory's fee never goes down. <code>/t abandon &lt;territory&gt;</code> gives it up (no refund; your faction can't take it back for 7 days).</li>
+      </ul>
+      <h3>Payday and resources</h3>
+      <ul>
+        <li>Every <b>Sunday at 20:00</b> (server time) the pool pays one week for each territory. You're warned the day before if it can't cover everything.</li>
+        <li>When the pool runs short, territories the leader marked with <code>/t keep &lt;territory&gt;</code> are paid first, then the cheapest; the most expensive are lost first.</li>
+        <li>Each paid week adds the territory's resources to your faction's storage (up to 2 weeks waiting). Collect them with <code>/faction claim</code>: items and coins go to whoever claims, LRX tokens to the pool.</li>
+      </ul>
+      <h3>Siege bases and the 3-territory limit</h3>
+      <div class="note gold"><strong>Building a siege base?</strong> Read the <a href="../siege-rules/">Siege Base Rules</a> first: the staff checks every base against them before validating it.</div>
+      <ul>
+        <li>A faction can rule <b>3 territories</b>, plus <b>3 more for every siege base validated by the staff</b>: 6 with one base, 9 with two, and so on. A base still being built, or reopened for changes, doesn't count. Above your limit, the last territories in your payment order are lost, so get another base validated before reopening one.</li>
+        <li>A siege base is a fortress built in the <a href="../travel/#build">build world</a> and tied to one territory; ask the staff to create one. The leader invites builders with <code>/plot invite</code>; they find it with <code>/plot find &lt;territory&gt;</code>. Only members of the faction holding the territory can enter it.</li>
+        <li>When it's finished, the leader submits it with <code>/faction siegebase &lt;territory&gt; submit</code>; the staff checks it, and once validated it can be besieged. <code>/faction siegebase &lt;territory&gt; reopen</code> unlocks it for changes.</li>
+        <li>What a base needs: a <b>diamond block</b> (defenders' spawn), a <b>redstone block</b> (attackers' spawn) and <b>emerald</b> (the capture area). The defenders' spawn must be at least <b>30 blocks</b> from the capture area, and not in the same room.</li>
+        <li><b>Gates</b> are LOTR gate blocks. Every gate must stand upright and be at least <b>3x3</b>, so a ram can break it. Builders set each gate's health with <code>/siegegate</code> (look at the gate): up to <b>200 HP</b> per gate and <b>1000 HP</b> for all the gates of the base. <code>/siegegate list</code> shows them all.</li>
+        <li>The floor is 5 blocks thick: dig trenches and holes as you like, but the bottom layer can never be broken.</li>
+      </ul>
+      <h3>War</h3>
+      <ul>
+        <li>A leader declares war with <code>/faction war declare &lt;faction&gt;</code>. Both factions need at least <b>2,000 LRX</b> in their pool. Fighting starts <b>24 hours</b> later.</li>
+        <li>War is a war of attrition: killing an enemy <b>destroys 100 LRX</b> of their faction's pool (<b>150 LRX</b> for their leader). The LRX is lost, not gained by the killer's faction. Every kill counts, except in safe zones, the PvP arena (siege fights included), events or the build world.</li>
+        <li>The faction that loses a siege loses <b>10,000 LRX</b> from its pool. The winner gains nothing.</li>
+        <li>LRX only moves between two factions through an armistice.</li>
+        <li>A faction whose pool falls below <b>1,000 LRX</b> loses the war. The winner takes <b>every territory</b> the loser held.</li>
+        <li>Leaders can negotiate with <code>/faction war armistice</code>: LRX, coins and territories in both directions. Offers last 48 hours; signing ends the war.</li>
+        <li>After a war, the same two factions can't fight again for 7 days. <code>/faction war info &lt;faction&gt;</code> shows any faction's wars.</li>
+      </ul>
+      <h3>Sieges</h3>
+      <ul>
+        <li>During a war, the leader (or a rank with <i>all</i>) can besiege an enemy territory whose base is validated: <code>/faction war siege &lt;faction&gt; &lt;territory&gt;</code>. The attacker proposes weekend times, the defender picks one within 3 days.</li>
+        <li>Registration opens 15 minutes before, for the two factions only: stand in the event area until the start. Only registered players fight; nobody can join once it has started. <code>/siege</code> lists the planned sieges.</li>
+        <li>The siege base is copied into the PvP arena and the battle starts at once. Bring <b>your own gear</b>: you keep it when you die. Leaving the arena takes you out of the siege for good.</li>
+        <li><b>The goal</b>: the attackers must hold the capture area (outnumber the defenders on it) for <b>500 seconds in total</b> within <b>45 minutes</b>. Being pushed off pauses the count, it doesn't reset it. If time runs out, the defenders win.</li>
+        <li><b>Respawns</b>: attackers come back at once; defenders wait <b>15 seconds</b> at their spawn.</li>
+        <li><b>Siege equipment</b>: the attackers' commander (their leader, or the highest rank present) receives the bombs, rams and torches and drops them to his players. Only attackers can pick them up.</li>
+        <li><b>Gates</b>: attackers can't open them. Right-click a gate with the <b>siege ram</b> to set it up in front of it. It lies on the ground until at least <b>half of the living attackers</b> (2 minimum) stand next to it; then they lift it and it strikes every 2 seconds for <b>10 HP</b>. When a gate reaches 0 HP, it falls.</li>
+        <li><b>Bombs</b>: place a <b>siege bomb</b>, wait 5 seconds, then right-click it with a <b>siege torch</b>: it explodes a second later, breaking walls around it. Defenders can break a bomb before it is lit. Bombs never break gates, spawns, the capture area or the arena's floor and ceiling.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../factions/"><small>Previous</small>Factions</a><a class="next" href="../travel/"><small>Next</small>Travel &amp; survival</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

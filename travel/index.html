@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Travel &amp; survival · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/" aria-current="page">Travel &amp; survival</a><ul><li><a href="#travel">Teleports &amp; homes</a></li><li><a href="#death">Death &amp; inventory</a></li><li><a href="#build">Build world</a></li></ul></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Travel &amp; survival</h1>
+    </header>
+
+    <section id="travel">
+      <h2>Teleports &amp; homes</h2>
+      <h3>Teleport requests</h3>
+      <ul>
+        <li><code>/tpa &lt;player&gt;</code> asks to go to them; <code>/tpahere &lt;player&gt;</code> asks them to come to you.</li>
+        <li>The other player accepts with <code>/tpa</code>, <code>/tpaccept</code> or the clickable button, or refuses with <code>/tpdeny</code>. Cancel your own with <code>/tpacancel</code>.</li>
+        <li>Requests expire after <b>20 seconds</b>. The teleport happens <b>3 seconds</b> after accepting; you can move meanwhile, but getting hit cancels it.</li>
+        <li>Your horse, warg or other mount comes along.</li>
+        <li>Tab completion in <code>/tpa</code> and <code>/tpahere</code> only suggests players who are online.</li>
+      </ul>
+      <h3>Homes</h3>
+      <ul>
+        <li><code>/home set</code> saves your home; <code>/home</code> takes you back there, mount included.</li>
+        <li>You can't set a home inside a safe zone such as the lobby.</li>
+      </ul>
+      <div class="note warn"><strong>Combat lock.</strong> Hitting a player, or being hit by one, puts both of you in combat for <b>30 seconds</b>: no <code>/tpa</code>, no <code>/home</code>, no <code>/faction home</code>, and pending teleports are cancelled. Don't log out while in combat.</div>
+      <p>Teleports never cross between the survival world and the <a href="#build">build world</a>; use <code>/build</code> for that.</p>
+      <div class="note warn"><strong>Closed dimensions.</strong> The vanilla Overworld, Nether and End are closed and <a href="../rules/#rules">prohibited</a>. Don't use a portal or a teleport to reach them, and don't accept a <code>/tpa</code> from a player standing in one.</div>
+    </section>
+
+    <section id="death">
+      <h2>Death &amp; inventory</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Where you die</th><th>Your inventory</th></tr></thead>
+        <tbody>
+          <tr><td>Middle-earth</td><td>Kept. You respawn with everything.</td></tr>
+          <tr><td>Utumno</td><td>Kept only during your first minute there, then dropped as usual.</td></tr>
+          <tr><td>Putsch fights</td><td>Kept.</td></tr>
+          <tr><td>Anywhere else</td><td>Dropped, vanilla rules. (The vanilla Overworld, Nether and End are closed and <a href="../rules/#rules">prohibited</a>.)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Your vault balance, LRX and abilities are never lost. In Utumno the virtual chest (<code>/vchest</code>) is not available.</p>
+    </section>
+
+    <section id="build">
+      <h2>Build world</h2>
+      <p class="lede">A flat creative world for designing builds, with its own inventory.</p>
+      <ul>
+        <li><code>/build</code> takes you there and back. Your survival inventory is stored safely and given back when you return, at the exact spot you left.</li>
+        <li>Find a free plot with <code>/plot find 1</code> (32×32), <code>2</code> (64×64) or <code>3</code> (128×128), then claim it with <code>/plot create &lt;name&gt; &lt;size&gt;</code>.</li>
+        <li>Visitors are welcome. Let friends build with <code>/plot invite &lt;plot&gt; &lt;player&gt;</code>, keep someone out with <code>/plot ban</code>, change the floor with <code>/plot setground</code>. See <code>/plot help</code>.</li>
+        <li>No mobs, TNT, fire or ender chests there, and nothing earns LRX or stats.</li>
+      </ul>
+    </section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../war/"><small>Previous</small>Wars &amp; territories</a><a class="next" href="../adventure/"><small>Next</small>Quests &amp; dungeons</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>

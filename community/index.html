@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chat &amp; community · LOTR Reborn Info Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="index" aria-label="Info Center pages">
+    <a class="brand" href="../">LOTR Reborn<small>Info Center</small></a>
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="../lrx/">LRX &amp; abilities</a></li>
+      <li><a href="../economy/">Coins &amp; shops</a></li>
+      <li><a href="../crafting/">Crafting &amp; items</a></li>
+      <li><a href="../factions/">Factions</a></li>
+      <li><a href="../war/">Wars &amp; territories</a></li>
+      <li><a href="../travel/">Travel &amp; survival</a></li>
+      <li><a href="../adventure/">Quests &amp; dungeons</a></li>
+      <li><a href="../arena/">Arena &amp; casino</a></li>
+      <li><a href="../community/" aria-current="page">Chat &amp; community</a></li>
+      <li><a href="../subscription/">Subscription</a></li>
+      <li><a href="../rules/">Rules &amp; fair play</a></li>
+      <li><a href="../commands/">All commands</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <header class="pagehead">
+      <div class="eyebrow"><a href="../">Info Center</a></div>
+      <h1>Chat &amp; community</h1>
+    </header>
+
+    <section id="community">
+      <h2>Events &amp; chat</h2>
+      <h3>Server events</h3>
+      <p>Events are announced in chat with a start time. To register, stand in the event area until it starts; leaving the area unregisters you, even for a moment. <code>/event</code> shows the current event. Winners (and sometimes every participant) receive rewards, delivered even if their inventory is full.</p>
+      <h3>Cosmetic armour</h3>
+      <p><code>/cosmetic</code> (<code>/cos</code>): hold an armour piece and type <code>/cosmetic equip</code> to store it as a cosmetic. Other players then see it instead of the real piece you wear in that slot (you must wear one). Your real armour still does all the work. <code>/cosmetic remove &lt;slot|all&gt;</code> gives it back, <code>/cosmetic hide</code> and <code>show</code> switch the look off and on. Mithril, galvorn and Morgul armour can't be cosmetics, and always show when worn.</p>
+      <h3>Alignment reset</h3>
+      <p><code>/alignmentreset</code> sets your LOTR alignment back to 0 with <b>every</b> faction. It can't be undone: type <code>/alignmentreset confirm</code> within 30 seconds to apply it. You may lose your pledge.</p>
+      <h3>Votes</h3>
+      <p><code>/timevote start</code> or <code>/weathervote start</code> opens a vote; everyone clicks [Yes] or [No] in chat. The vote ends early once a majority of the active players has answered.</p>
+      <h3>Team chats</h3>
+      <p>There are two kinds of private chats. You can be in several of them at once and you read the messages of all of them; <code>/teamchat select &lt;name&gt;</code> picks the one you write in, and <code>/teamchat</code> (or <code>/tc</code>) switches between it and the global chat. <code>/teamchat list</code> shows all of yours.</p>
+      <ul>
+        <li><b>Your faction chat</b>: every faction has one, named after the faction's id (for example <code>/teamchat select gondor</code>). All the faction's members are in it automatically and nobody else: you join it when you join the faction and leave it when you leave the faction. Nobody owns it, so nobody can invite, kick or leave.</li>
+        <li><b>Your own team chats</b>: groups you create with <code>/teamchat create &lt;name&gt;</code>, open to anyone, whatever their faction. The creator invites players (<code>/teamchat invite &lt;player&gt;</code>, accepted with <code>/teamchat join &lt;name&gt;</code>), can name admins (<code>/teamchat promote &lt;player&gt;</code>) and remove members (<code>/teamchat kick &lt;player&gt;</code>); anyone can <code>/teamchat leave</code>. A team chat cannot take a faction's name.</li>
+      </ul>
+      <h3>Ignoring a player</h3>
+      <p><code>/ignore &lt;player&gt;</code> blocks someone completely; add types to block only some things, for example <code>/ignore &lt;player&gt; trade tpa</code>. <code>/unignore &lt;player&gt; [types]</code> lifts it, <code>/ignore list</code> shows who you ignore, <code>/ignore types</code> lists the types.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Type</th><th>What is blocked</th></tr></thead>
+        <tbody>
+          <tr><td><code>chat</code></td><td>You no longer see their messages in the global chat, faction chats and team chats, and they can't ping you.</td></tr>
+          <tr><td><code>msg</code></td><td>Private messages and mail, both ways.</td></tr>
+          <tr><td><code>tpa</code></td><td>Teleport requests, both ways.</td></tr>
+          <tr><td><code>trade</code></td><td>Trade requests, both ways.</td></tr>
+          <tr><td><code>duel</code></td><td>Duel challenges, both ways.</td></tr>
+          <tr><td><code>invite</code></td><td>Faction and team chat invitations, both ways.</td></tr>
+        </tbody>
+      </table></div>
+      <p>Shortcuts: <code>text</code> = chat + msg, <code>requests</code> = tpa + trade + duel + invite, <code>all</code> = everything. Staff members can't be ignored.</p>
+      <h3>AFK</h3>
+      <ul>
+        <li><code>/afk</code>: stand still for 5 seconds and you are marked AFK. After 10 minutes without moving you become AFK automatically.</li>
+        <li>AFK players are sent to the AFK area and shown as [AFK] in the Tab list. Moving, looking around or chatting brings you back where you were.</li>
+        <li>Time spent AFK doesn't count toward your play time in <code>/stats</code>.</li>
+      </ul>
+        <h3>Chat titles</h3>
+      <p>Some players show a title before their name in chat: <b>[Admin]</b> and <b>[Helper]</b> for the staff, and <a href="../subscription/#subscription">subscriber titles</a>. Hover a title to read it. <code>/title</code> lists yours, <code>/title use &lt;title&gt;</code> picks one, <code>/title off</code> hides it. Subscribers can also write <a href="../subscription/#subscription">their own title</a>.</p>
+      <h3>Stats</h3>
+      <p><code>/stats [player]</code> shows play time, kills, deaths and blocks; <code>/stats top &lt;stat&gt;</code> shows the leaders. Time spent AFK, PvP arena matches and staff in admin mode don't count.</p>
+</section>
+
+    <nav class="pager" aria-label="Previous and next page"><a class="prev" href="../arena/"><small>Previous</small>Arena &amp; casino</a><a class="next" href="../subscription/"><small>Next</small>Subscription</a></nav>
+
+    <footer>LOTR Reborn · Values reflect the server's settings in early December 2026. Questions? Ask a staff member in game.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var cur = document.querySelector('nav.index a[aria-current="page"]');
+  if (cur && window.matchMedia('(max-width: 860px)').matches) {
+    var ol = cur.closest('ol'); ol.scrollLeft = cur.offsetLeft - (ol.clientWidth - cur.offsetWidth) / 2;
+  }
+  var links = document.querySelectorAll('nav.index ol ul a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  for (var j = 0; j < links.length; j++) map[links[j].getAttribute('href').slice(1)] = links[j];
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        for (var k = 0; k < links.length; k++) links[k].classList.remove('on');
+        map[e.target.id].classList.add('on');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { obs.observe(s); });
+})();
+</script>
+</body>
+</html>
