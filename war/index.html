@@ -62,6 +62,12 @@
         <li><b>Gates</b> are LOTR gate blocks. Every gate must stand upright and be at least <b>3x3</b>, so a ram can break it. Builders set each gate's health with <code>/siegegate</code> (look at the gate): up to <b>200 HP</b> per gate and <b>1000 HP</b> for all the gates of the base. <code>/siegegate list</code> shows them all.</li>
         <li>The floor is 5 blocks thick: dig trenches and holes as you like, but the bottom layer can never be broken.</li>
       </ul>
+      <h3>Army limit</h3>
+      <ul>
+        <li>Every unit you hire counts for a <b>troop value</b>: 2 for most soldiers, more for elite units, mounted units, banner bearers and trolls.</li>
+        <li>Each player's army is limited to <b>500</b> troop value. At or above it, recruiters won't hire for you until your army gets smaller. Units you already have are never taken away.</li>
+        <li><code>/army</code> shows your army by troop type and the limit.</li>
+      </ul>
       <h3>War</h3>
       <ul>
         <li>A leader declares war with <code>/faction war declare &lt;faction&gt;</code>. Both factions need at least <b>2,000 LRX</b> in their pool. Fighting starts <b>24 hours</b> later.</li>
@@ -80,8 +86,8 @@
         <li><b>The goal</b>: the attackers must hold the capture area (outnumber the defenders on it) for <b>500 seconds in total</b> within <b>45 minutes</b>. Being pushed off pauses the count, it doesn't reset it. If time runs out, the defenders win.</li>
         <li><b>Respawns</b>: attackers come back at once; defenders wait <b>15 seconds</b> at their spawn.</li>
         <li><b>Siege equipment</b>: the attackers' commander (their leader, or the highest rank present) receives the bombs, rams and torches and drops them to his players. Only attackers can pick them up.</li>
-        <li><b>Gates</b>: attackers can't open them. Right-click a gate with the <b>siege ram</b> to set it up in front of it. It lies on the ground until at least <b>half of the living attackers</b> (2 minimum) stand next to it; then they lift it and it strikes every 2 seconds for <b>10 HP</b>. When a gate reaches 0 HP, it falls.</li>
-        <li><b>Bombs</b>: place a <b>siege bomb</b>, wait 5 seconds, then right-click it with a <b>siege torch</b>: it explodes a second later, breaking walls around it. Defenders can break a bomb before it is lit. Bombs never break gates, spawns, the capture area or the arena's floor and ceiling.</li>
+        <li><b>Gates</b>: attackers can't open them. Right-click a gate with the <b>siege ram</b> to set it up in front of it. It lies on the ground until at least <b>half of the living attackers</b> stand next to it; then they lift it and it strikes every 2 seconds for <b>10 HP</b>. When a gate reaches 0 HP, it falls.</li>
+        <li><b>Bombs</b>: place a <b>siege bomb</b>, wait 5 seconds, then right-click it with a <b>siege torch</b>: it explodes a second later, breaking walls around it. Defenders can break a bomb before it is lit. The blast is small but also breaks <b>gates</b>; it never touches the spawns, the capture area, the ram, other bombs or the arena's floor and ceiling.</li>
       </ul>
     </section>
 
